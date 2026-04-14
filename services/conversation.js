@@ -92,8 +92,10 @@ module.exports = class Conversation {
   }
 
   static async handleMessage(senderPhoneNumberId, rawMessage) {
+    console.log("Handling message for phone number ID: ", senderPhoneNumberId);
+    console.log("Raw message: ", JSON.stringify(rawMessage, null, 4));
     const message = new Message(rawMessage);
-
+    console.log("Received message: ", message);
     switch (message.type) {
       case constants.REPLY_INTERACTIVE_MEDIA_ID:
         let interactiveMediaResponse = await sendInteractiveMediaMessage(

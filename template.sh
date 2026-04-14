@@ -5,10 +5,10 @@
 # This source code is licensed under the BSD-style license found in the
 # LICENSE file in the root directory of this source tree.
 
-APPTOKEN="<APP_TOKEN>"
-APPID="<APP_ID>"
-WABAID="<WABA_ID>"
-APIVERSION="<CLOUD_API_VERSION>"
+APPTOKEN="EAAYx3r7E38IBRJYw1QvgzNlOWPUFsY7iP16a51soN7lzrwVYyIN1X8V2a57jlc0blYQeFEqe3FQevUanCkxIl0X4c9GZCRdzQZBDjPeodJzpSsikDTmdyaUsxE2dAj3VJjjLHGevuTdoecDm8Jflog0UcIiPBPPpw7u524Jt2fw5v52bGkzthg0UOVV0w7lgZDZD"
+APPID="1743682613338050"
+WABAID="841786841529788"
+APIVERSION="v15.0"
 
 echo "Downloading image assets from Meta"
 mkdir public
