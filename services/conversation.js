@@ -51,6 +51,15 @@ function sendInteractiveMediaMessage(messageId, senderPhoneNumberId, recipientPh
   );
 }
 
+function sendPlainTextMessage(messageId, senderPhoneNumberId, recipientPhoneNumber, messageBody) {
+  return GraphApi.sendTextMessage(
+    messageId,
+    senderPhoneNumberId,
+    recipientPhoneNumber,
+    messageBody
+  );
+}
+
 function sendLimitedTimeOfferMessage(messageId, senderPhoneNumberId, recipientPhoneNumber) {
   return GraphApi.messageWithLimitedTimeOfferTemplate(
     messageId,
@@ -96,40 +105,48 @@ module.exports = class Conversation {
     console.log("Raw message: ", JSON.stringify(rawMessage, null, 4));
     const message = new Message(rawMessage);
     console.log("Received message: ", message);
-    switch (message.type) {
-      case constants.REPLY_INTERACTIVE_MEDIA_ID:
-        let interactiveMediaResponse = await sendInteractiveMediaMessage(
-          message.id,
-          senderPhoneNumberId,
-          message.senderPhoneNumber
-        );
-        await markMessageForFollowUp(interactiveMediaResponse.messages[0].id);
-        break;
-      case constants.REPLY_MEDIA_CAROUSEL_ID:
-        let mediaCarouselResponse = await sendMediaCarouselMessage(
-          message.id,
-          senderPhoneNumberId,
-          message.senderPhoneNumber
-        );
-        await markMessageForFollowUp(mediaCarouselResponse.messages[0].id);
-        break;
-      case constants.REPLY_OFFER_ID:
-        let ltoResponse = await sendLimitedTimeOfferMessage(
-          message.id,
-          senderPhoneNumberId,
-          message.senderPhoneNumber
-        );
-        await markMessageForFollowUp(ltoResponse.messages[0].id);
-        break;
-      default:
-        sendTryOutDemoMessage(
-          message.id,
-          senderPhoneNumberId,
-          message.senderPhoneNumber,
-          constants.APP_DEFAULT_MESSAGE
-        );
-        break;
-    }
+
+    await sendPlainTextMessage(
+      message.id,
+      senderPhoneNumberId,
+      message.senderPhoneNumber,
+      constants.HARDCODED_REPLY_MESSAGE
+    );
+
+    // switch (message.type) {
+    //   case constants.REPLY_INTERACTIVE_MEDIA_ID:
+    //     let interactiveMediaResponse = await sendInteractiveMediaMessage(
+    //       message.id,
+    //       senderPhoneNumberId,
+    //       message.senderPhoneNumber
+    //     );
+    //     await markMessageForFollowUp(interactiveMediaResponse.messages[0].id);
+    //     break;
+    //   case constants.REPLY_MEDIA_CAROUSEL_ID:
+    //     let mediaCarouselResponse = await sendMediaCarouselMessage(
+    //       message.id,
+    //       senderPhoneNumberId,
+    //       message.senderPhoneNumber
+    //     );
+    //     await markMessageForFollowUp(mediaCarouselResponse.messages[0].id);
+    //     break;
+    //   case constants.REPLY_OFFER_ID:
+    //     let ltoResponse = await sendLimitedTimeOfferMessage(
+    //       message.id,
+    //       senderPhoneNumberId,
+    //       message.senderPhoneNumber
+    //     );
+    //     await markMessageForFollowUp(ltoResponse.messages[0].id);
+    //     break;
+    //   default:
+    //     sendTryOutDemoMessage(
+    //       message.id,
+    //       senderPhoneNumberId,
+    //       message.senderPhoneNumber,
+    //       constants.APP_DEFAULT_MESSAGE
+    //     );
+    //     break;
+    // }
   }
 
   static async handleStatus(senderPhoneNumberId, rawStatus) {

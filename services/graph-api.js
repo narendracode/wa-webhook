@@ -200,4 +200,18 @@ module.exports = class GraphApi {
     return this.#makeApiCall(messageId, senderPhoneNumberId, requestBody);
   }
 
+  // send plain text hardcoded for testing purposes. For production use, you would likely want to make this more dynamic.
+  static async sendTextMessage(messageId, senderPhoneNumberId, recipientPhoneNumber, messageText) {
+    const requestBody = {
+      messaging_product: "whatsapp",
+      to: recipientPhoneNumber,
+      type: "text",
+      text: {
+        body: messageText
+      }
+    };
+
+    return this.#makeApiCall(messageId, senderPhoneNumberId, requestBody); 
+  }
+
 };

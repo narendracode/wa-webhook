@@ -14,7 +14,7 @@ module.exports = Object.freeze({
   // Response messages
   APP_DEFAULT_MESSAGE: "Welcome to Jasper's Market! What can we help you with today?",
   APP_TRY_ANOTHER_MESSAGE: "Is there anything else we can help you with?",
-
+  HARDCODED_REPLY_MESSAGE: "sorry but i am just going to reply the same hardcoded message for now :)",
 
   // CTA texts
   REPLY_INTERACTIVE_WITH_MEDIA_CTA: "Shop online",
