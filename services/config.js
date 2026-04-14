@@ -16,7 +16,9 @@ const ENV_VARS = [
   "APP_SECRET",
   "VERIFY_TOKEN",
   "REDIS_HOST",
-  "REDIS_PORT"
+  "REDIS_PORT",
+  "REDIS_USERNAME",
+  "REDIS_PASSWORD"
 ];
 
 module.exports = Object.freeze({
@@ -29,6 +31,8 @@ module.exports = Object.freeze({
   port: process.env.PORT || 8080,
   redisHost: process.env.REDIS_HOST || "localhost",
   redisPort: process.env.REDIS_PORT || 6379,
+  redisUsername: process.env.REDIS_USERNAME || "default",
+  redisPassword: process.env.REDIS_PASSWORD,
 
   checkEnvVariables: function () {
     ENV_VARS.forEach(function (key) {

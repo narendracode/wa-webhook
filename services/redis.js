@@ -14,7 +14,9 @@ const client = redis.createClient({
   socket: {
     host: config.redisHost,
     port: config.redisPort
-  }
+  },
+  username: config.redisUsername,
+  password: config.redisPassword
 });
 
 client.on('error', (err) => {
